@@ -13,17 +13,23 @@
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #09090b;
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(16, 185, 129, 0.12), transparent),
+        radial-gradient(circle at 85% 30%, rgba(99, 102, 241, 0.06), transparent 40%);
+      background-repeat: no-repeat;
       color: #f4f4f5;
     }
     .font-mono { font-family: 'JetBrains Mono', monospace; }
     .card {
-      background: #111114;
+      background: rgba(17, 17, 20, 0.85);
       border: 1px solid #27272a;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      backdrop-filter: blur(8px);
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
     .card:hover {
-      border-color: #3f3f46;
+      border-color: rgba(16, 185, 129, 0.35);
       transform: translateY(-2px);
+      box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.65);
     }
     .tag {
       font-family: 'JetBrains Mono', monospace;
@@ -36,16 +42,19 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-zinc-700 selection:text-white">
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
 
   <!-- Top Nav -->
   <header class="sticky top-0 z-50 backdrop-blur-md bg-[#09090b]/80 border-b border-zinc-800/80">
     <div class="max-w-4xl mx-auto px-6 h-14 flex items-center justify-between">
-      <a href="#" class="font-mono text-sm font-medium text-zinc-100 tracking-tight">heramb.dev</a>
+      <a href="#" class="font-mono text-sm font-medium text-zinc-100 tracking-tight flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        heramb.dev
+      </a>
       <nav class="flex items-center gap-5 text-sm text-zinc-400">
         <a href="#experience" class="hover:text-zinc-100 transition">Experience</a>
         <a href="#projects" class="hover:text-zinc-100 transition">Projects</a>
-        <a href="#research" class="hover:text-zinc-100 transition">Research</a>
+        <a href="#certifications" class="hover:text-zinc-100 transition">Certifications</a>
         <a href="#skills" class="hover:text-zinc-100 transition">Skills</a>
       </nav>
     </div>
@@ -74,13 +83,33 @@
           GitHub
         </a>
         <a href="https://www.linkedin.com/in/heramb-viraj-churi" target="_blank" rel="noopener"
-           class="px-4 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-200 text-sm font-medium hover:border-zinc-500 transition">
+           class="px-4 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-200 text-sm font-medium hover:border-emerald-500/50 transition">
           LinkedIn
         </a>
         <a href="#projects"
            class="px-4 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 text-sm font-medium hover:border-zinc-600 transition">
           View Projects &darr;
         </a>
+      </div>
+
+      <!-- Quick Signal Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6">
+        <div class="rounded-xl border border-zinc-800/80 bg-zinc-900/40 px-4 py-3">
+          <p class="font-mono text-lg font-semibold text-white">9.06</p>
+          <p class="text-xs text-zinc-500">CGPA · B.Tech CSBS</p>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-zinc-900/40 px-4 py-3">
+          <p class="font-mono text-lg font-semibold text-white">Eaton</p>
+          <p class="text-xs text-zinc-500">Data Science Intern</p>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-zinc-900/40 px-4 py-3">
+          <p class="font-mono text-lg font-semibold text-white">3×</p>
+          <p class="text-xs text-zinc-500">Oracle Certifications</p>
+        </div>
+        <div class="rounded-xl border border-zinc-800/80 bg-zinc-900/40 px-4 py-3">
+          <p class="font-mono text-lg font-semibold text-emerald-400">3 Live</p>
+          <p class="text-xs text-zinc-500">Deployed AI/Go Apps</p>
+        </div>
       </div>
     </section>
 
@@ -145,7 +174,7 @@
             </div>
           </div>
           <div class="flex flex-wrap gap-4 pt-3 border-t border-zinc-800/80 text-xs font-mono">
-            <a href="https://heramb-quant-dashboard.streamlit.app/" target="_blank" rel="noopener" class="text-zinc-200 hover:text-white underline underline-offset-4">Live App &nearr;</a>
+            <a href="https://heramb-quant-dashboard.streamlit.app/" target="_blank" rel="noopener" class="text-emerald-400 hover:text-emerald-300 underline underline-offset-4">Live App &nearr;</a>
             <a href="https://quant-dashboard-go.onrender.com" target="_blank" rel="noopener" class="text-zinc-400 hover:text-zinc-200 underline underline-offset-4">API Endpoint &nearr;</a>
             <a href="https://github.com/Heramb22115" target="_blank" rel="noopener" class="text-zinc-400 hover:text-zinc-200">GitHub &nearr;</a>
           </div>
@@ -170,39 +199,37 @@
             </div>
           </div>
           <div class="flex flex-wrap gap-4 pt-3 border-t border-zinc-800/80 text-xs font-mono">
-            <a href="https://digital-twin-rag.onrender.com/" target="_blank" rel="noopener" class="text-zinc-200 hover:text-white underline underline-offset-4">Live Demo &nearr;</a>
+            <a href="https://digital-twin-rag.onrender.com/" target="_blank" rel="noopener" class="text-emerald-400 hover:text-emerald-300 underline underline-offset-4">Live Demo &nearr;</a>
             <a href="https://github.com/Heramb22115" target="_blank" rel="noopener" class="text-zinc-400 hover:text-zinc-200">GitHub &nearr;</a>
           </div>
         </article>
 
-        <article class="project-card">
-  <h3>mcp-toc-rag — Hybrid Vectorless RAG &amp; MCP Server</h3>
-  <p>
-    Local-first document retrieval engine that extracts PDF Table of Contents trees
-    into SQLite FTS5 + NumPy cosine BLOB vectors, fused via Reciprocal Rank Fusion (RRF).
-    Benchmarks exact, semantic, and hybrid retrieval side-by-side with BYOK Gemini support
-    and zero external vector database.
-  </p>
+        <!-- Project 3: mcp-toc-rag -->
+        <article class="card rounded-xl p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-base font-semibold text-white">mcp-toc-rag (Hybrid Vectorless RAG)</h3>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">LIVE</span>
+            </div>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Local-first document retrieval engine that extracts PDF Table of Contents trees into SQLite FTS5 + NumPy cosine BLOB vectors, fused via Reciprocal Rank Fusion (RRF). Benchmarks exact, semantic, and hybrid retrieval side-by-side with BYOK Gemini support and zero external vector database.
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="tag">Python</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">SQLite FTS5</span>
+              <span class="tag">NumPy</span>
+              <span class="tag">FastMCP</span>
+              <span class="tag">Streamlit</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-4 pt-3 border-t border-zinc-800/80 text-xs font-mono">
+            <a href="https://hybrid-rag-mcp.streamlit.app/" target="_blank" rel="noopener" class="text-emerald-400 hover:text-emerald-300 underline underline-offset-4">Live Demo &nearr;</a>
+            <a href="https://github.com/Heramb22115/mcp-toc-rag" target="_blank" rel="noopener" class="text-zinc-400 hover:text-zinc-200">GitHub &nearr;</a>
+          </div>
+        </article>
 
-  <ul class="tech-tags">
-    <li>Python</li>
-    <li>FastAPI</li>
-    <li>SQLite FTS5</li>
-    <li>NumPy</li>
-    <li>FastMCP</li>
-    <li>Streamlit</li>
-  </ul>
-
-  <div class="project-links">
-    <a href="https://hybrid-rag-mcp.streamlit.app/" target="_blank" rel="noopener noreferrer">
-      Live Demo ↗
-    </a>
-    <a href="https://github.com/Heramb22115/mcp-toc-rag" target="_blank" rel="noopener noreferrer">
-      GitHub ↗
-    </a>
-  </div>
-</article>
-        <!-- Project 3: Edge AI Waste Classifier -->
+        <!-- Project 4: Edge AI Waste Classifier -->
         <article class="card rounded-xl p-6 flex flex-col justify-between space-y-4">
           <div class="space-y-3">
             <div class="flex items-start justify-between gap-2">
@@ -221,12 +248,12 @@
             </div>
           </div>
           <div class="flex flex-wrap gap-4 pt-3 border-t border-zinc-800/80 text-xs font-mono">
-            <a href="https://youtu.be/B6ETw7KuFNE?si=8uNEOk9uKrVeY5fH" target="_blank" rel="noopener" class="text-zinc-200 hover:text-white underline underline-offset-4">Watch YouTube Demo &nearr;</a>
+            <a href="https://youtu.be/B6ETw7KuFNE?si=8uNEOk9uKrVeY5fH" target="_blank" rel="noopener" class="text-sky-400 hover:text-sky-300 underline underline-offset-4">Watch YouTube Demo &nearr;</a>
             <a href="https://github.com/Heramb22115" target="_blank" rel="noopener" class="text-zinc-400 hover:text-zinc-200">GitHub &nearr;</a>
           </div>
         </article>
 
-        <!-- Project 4: Customer Churn Pipeline -->
+        <!-- Project 5: Customer Churn Pipeline -->
         <article class="card rounded-xl p-6 flex flex-col justify-between space-y-4">
           <div class="space-y-3">
             <h3 class="text-base font-semibold text-white">Customer Churn &amp; Behavioral Risk ML</h3>
@@ -246,7 +273,7 @@
           </div>
         </article>
 
-        <!-- Project 5: Local NotebookLM Pro -->
+        <!-- Project 6: Local NotebookLM Pro -->
         <article class="card rounded-xl p-6 flex flex-col justify-between space-y-4">
           <div class="space-y-3">
             <h3 class="text-base font-semibold text-white">Local NotebookLM Pro (local-tutor)</h3>
@@ -266,8 +293,8 @@
           </div>
         </article>
 
-        <!-- Project 6: Youtube-Score -->
-        <article class="card rounded-xl p-6 flex flex-col justify-between space-y-4">
+        <!-- Project 7: Youtube-Score -->
+        <article class="card rounded-xl p-6 flex flex-col justify-between space-y-4 md:col-span-2">
           <div class="space-y-3">
             <h3 class="text-base font-semibold text-white">Youtube-Score (Retention Analyzer)</h3>
             <p class="text-sm text-zinc-400 leading-relaxed">
@@ -287,26 +314,25 @@
       </div>
     </section>
 
-    <!-- Research & Certifications -->
-    <section id="research" class="space-y-6">
+    <!-- Certifications -->
+    <section id="certifications" class="space-y-6">
       <h2 class="text-xl font-semibold text-white tracking-tight border-b border-zinc-800 pb-3">Certifications</h2>
-        <div class="card rounded-xl p-6 space-y-3">
-          <h3 class="text-sm font-mono uppercase tracking-wider text-zinc-400">Oracle Certifications</h3>
-          <ul class="space-y-3 text-sm text-zinc-300">
-            <li>
-              <span class="font-medium text-white">OCI 2025 Certified Developer Professional</span><br />
-              <span class="text-zinc-400 text-xs">Oracle · Earned October 2025</span>
-            </li>
-            <li>
-              <span class="font-medium text-white">OCI 2025 Certified Architect Associate</span><br />
-              <span class="text-zinc-400 text-xs">Oracle · Earned October 2025</span>
-            </li>
-            <li>
-              <span class="font-medium text-white">Oracle AI Database Certified Foundations Associate</span><br />
-              <span class="text-zinc-400 text-xs">Oracle · Earned October 2026</span>
-            </li>
-          </ul>
-        </div>
+      <div class="card rounded-xl p-6 space-y-3">
+        <h3 class="text-sm font-mono uppercase tracking-wider text-zinc-400">Oracle Certifications</h3>
+        <ul class="space-y-3 text-sm text-zinc-300">
+          <li>
+            <span class="font-medium text-white">OCI 2025 Certified Developer Professional</span><br />
+            <span class="text-zinc-400 text-xs">Oracle · Earned October 2025</span>
+          </li>
+          <li>
+            <span class="font-medium text-white">OCI 2025 Certified Architect Associate</span><br />
+            <span class="text-zinc-400 text-xs">Oracle · Earned October 2025</span>
+          </li>
+          <li>
+            <span class="font-medium text-white">Oracle AI Database Certified Foundations Associate</span><br />
+            <span class="text-zinc-400 text-xs">Oracle · Earned October 2026</span>
+          </li>
+        </ul>
       </div>
     </section>
 
