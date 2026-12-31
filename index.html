@@ -107,7 +107,7 @@
           <p class="text-xs text-zinc-500">Oracle Certifications</p>
         </div>
         <div class="rounded-xl border border-zinc-800/80 bg-zinc-900/40 px-4 py-3">
-          <p class="font-mono text-lg font-semibold text-emerald-400">3 Live</p>
+          <p class="font-mono text-lg font-semibold text-emerald-400">4 Live</p>
           <p class="text-xs text-zinc-500">Deployed AI/Go Apps</p>
         </div>
       </div>
@@ -154,6 +154,31 @@
       <h2 class="text-xl font-semibold text-white tracking-tight border-b border-zinc-800 pb-3">Flagship Projects</h2>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- Project 0: Data Analytics Dashboard -->
+        <article class="card rounded-xl p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-base font-semibold text-white">Data Analytics Dashboard</h3>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">LIVE</span>
+            </div>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Evidence-grounded root-cause analysis platform combining deterministic Python analytics (period diffs, segment deltas, Mann-Whitney U, IQR + Isolation Forest) with a LangGraph <code class="text-zinc-300">analyze &rarr; critic &rarr; synthesize</code> workflow and Gemini/Groq fallback. Uses Neon <code class="text-zinc-300">FOR UPDATE SKIP LOCKED</code> job leases and Backblaze B2 Parquet storage.
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="tag">Python</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">LangGraph</span>
+              <span class="tag">Neon PostgreSQL</span>
+              <span class="tag">Backblaze B2</span>
+              <span class="tag">Streamlit</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-4 pt-3 border-t border-zinc-800/80 text-xs font-mono">
+            <a href="https://data-analytics-dashboard-b5k5.onrender.com/health" target="_blank" rel="noopener" class="text-emerald-400 hover:text-emerald-300 underline underline-offset-4">Live API &nearr;</a>
+            <a href="https://github.com/Heramb22115/Data-Analytics-Dashboard" target="_blank" rel="noopener" class="text-zinc-400 hover:text-zinc-200 underline underline-offset-4">GitHub Repo &nearr;</a>
+          </div>
+        </article>
 
         <!-- Project 1: Quant Workspace Go -->
         <article class="card rounded-xl p-6 flex flex-col justify-between space-y-4">
@@ -203,32 +228,30 @@
             <a href="https://github.com/Heramb22115" target="_blank" rel="noopener" class="text-zinc-400 hover:text-zinc-200">GitHub &nearr;</a>
           </div>
         </article>
-
-        <!-- Project 3: mcp-toc-rag -->
+        <!-- Project 0: Data Analytics Dashboard -->
         <article class="card rounded-xl p-6 flex flex-col justify-between space-y-4">
           <div class="space-y-3">
             <div class="flex items-start justify-between gap-2">
-              <h3 class="text-base font-semibold text-white">Hybrid Vectorless  And Vector RAG</h3>
+              <h3 class="text-base font-semibold text-white">Data Analytics Dashboard</h3>
               <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">LIVE</span>
             </div>
             <p class="text-sm text-zinc-400 leading-relaxed">
-              Local-first document retrieval engine that extracts PDF Table of Contents trees into SQLite FTS5 + NumPy cosine BLOB vectors, fused via Reciprocal Rank Fusion (RRF). Benchmarks exact, semantic, and hybrid retrieval side-by-side with BYOK Gemini support and zero external vector database.
+              Root-cause analytics platform combining deterministic Python statistical checks and anomaly detection with a LangGraph synthesis workflow, Neon PostgreSQL job leases, and Backblaze B2 Parquet storage.
             </p>
             <div class="flex flex-wrap gap-1.5">
               <span class="tag">Python</span>
               <span class="tag">FastAPI</span>
-              <span class="tag">SQLite FTS5</span>
-              <span class="tag">NumPy</span>
-              <span class="tag">FastMCP</span>
+              <span class="tag">LangGraph</span>
+              <span class="tag">PostgreSQL (Neon)</span>
+              <span class="tag">Backblaze B2</span>
               <span class="tag">Streamlit</span>
             </div>
           </div>
           <div class="flex flex-wrap gap-4 pt-3 border-t border-zinc-800/80 text-xs font-mono">
-            <a href="https://hybrid-rag-mcp.streamlit.app/" target="_blank" rel="noopener" class="text-emerald-400 hover:text-emerald-300 underline underline-offset-4">Live Demo &nearr;</a>
-            <a href="https://github.com/Heramb22115/mcp-toc-rag" target="_blank" rel="noopener" class="text-zinc-400 hover:text-zinc-200">GitHub &nearr;</a>
+            <a href="https://data-analytics-dashboard-b5k5.onrender.com" target="_blank" rel="noopener" class="text-emerald-400 hover:text-emerald-300 underline underline-offset-4">Live App &nearr;</a>
+            <a href="https://github.com/Heramb22115/Data-Analytics-Dashboard" target="_blank" rel="noopener" class="text-zinc-400 hover:text-zinc-200 underline underline-offset-4">GitHub Repo &nearr;</a>
           </div>
         </article>
-
         <!-- Project 4: Edge AI Waste Classifier -->
         <article class="card rounded-xl p-6 flex flex-col justify-between space-y-4">
           <div class="space-y-3">
@@ -252,6 +275,32 @@
             <a href="https://github.com/Heramb22115" target="_blank" rel="noopener" class="text-zinc-400 hover:text-zinc-200">GitHub &nearr;</a>
           </div>
         </article>
+        <!-- Project 3: mcp-toc-rag -->
+        <article class="card rounded-xl p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-base font-semibold text-white">Hybrid Vectorless And Vector RAG</h3>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">LIVE</span>
+            </div>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Local-first document retrieval engine that extracts PDF Table of Contents trees into SQLite FTS5 + NumPy cosine BLOB vectors, fused via Reciprocal Rank Fusion (RRF). Benchmarks exact, semantic, and hybrid retrieval side-by-side with BYOK Gemini support and zero external vector database.
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="tag">Python</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">SQLite FTS5</span>
+              <span class="tag">NumPy</span>
+              <span class="tag">FastMCP</span>
+              <span class="tag">Streamlit</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-4 pt-3 border-t border-zinc-800/80 text-xs font-mono">
+            <a href="https://hybrid-rag-mcp.streamlit.app/" target="_blank" rel="noopener" class="text-emerald-400 hover:text-emerald-300 underline underline-offset-4">Live Demo &nearr;</a>
+            <a href="https://github.com/Heramb22115/mcp-toc-rag" target="_blank" rel="noopener" class="text-zinc-400 hover:text-zinc-200">GitHub &nearr;</a>
+          </div>
+        </article>
+
+        
 
         <!-- Project 5: Customer Churn Pipeline -->
         <article class="card rounded-xl p-6 flex flex-col justify-between space-y-4">
@@ -274,7 +323,7 @@
         </article>
 
         <!-- Project 6: Local NotebookLM Pro -->
-        <article class="card rounded-xl p-6 flex flex-col justify-between space-y-4">
+        <article class="card rounded-xl p-6 flex flex-col justify-between space-y-4 md:col-span-2">
           <div class="space-y-3">
             <h3 class="text-base font-semibold text-white">Local NotebookLM Pro (local-tutor)</h3>
             <p class="text-sm text-zinc-400 leading-relaxed">
@@ -359,6 +408,7 @@
           <div class="flex flex-wrap gap-1.5">
             <span class="tag">FastAPI</span>
             <span class="tag">PostgreSQL (Neon)</span>
+            <span class="tag">Backblaze B2</span>
             <span class="tag">Qdrant Cloud</span>
             <span class="tag">Redis</span>
             <span class="tag">Docker</span>
@@ -371,6 +421,7 @@
         <div class="card rounded-xl p-5 space-y-2.5">
           <h3 class="font-mono text-xs text-zinc-400 uppercase tracking-wider">AI, ML &amp; Edge</h3>
           <div class="flex flex-wrap gap-1.5">
+            <span class="tag">LangGraph</span>
             <span class="tag">PyTorch</span>
             <span class="tag">TensorFlow / TFLite</span>
             <span class="tag">ONNX Runtime</span>
