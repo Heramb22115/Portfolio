@@ -1,433 +1,832 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Heramb Churi — Software, Systems & Applied AI Engineer</title>
+  <title>Heramb Churi — Software, Systems &amp; Applied AI Engineer</title>
   <meta name="description" content="Portfolio of Heramb Viraj Churi — Final-year B.Tech CSBS at MIT-WPU, Eaton Data Science Intern, building Go/C++ backend systems, Hybrid RAG, and Edge AI." />
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #09090b;
-      background-image:
-        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(16, 185, 129, 0.12), transparent),
-        radial-gradient(circle at 85% 30%, rgba(99, 102, 241, 0.06), transparent 40%);
-      background-repeat: no-repeat;
-      color: #f4f4f5;
+    :root {
+      --bg: #09090b;
+      --surface: rgba(17, 17, 20, 0.86);
+      --surface-subtle: rgba(24, 24, 27, 0.55);
+      --border: #27272a;
+      --border-hover: rgba(16, 185, 129, 0.38);
+      --text: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent: #10b981;
+      --accent-light: #34d399;
+      --accent-bg: rgba(16, 185, 129, 0.1);
+      --accent-border: rgba(16, 185, 129, 0.22);
+      --sky: #38bdf8;
+      --sky-light: #7dd3fc;
+      --sky-bg: rgba(14, 165, 233, 0.1);
+      --sky-border: rgba(14, 165, 233, 0.22);
+      --tag-bg: #18181b;
+      --tag-text: #d4d4d8;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius: 0.75rem;
+      --max-w: 72rem;
     }
-    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 75% 45% at 15% -5%, rgba(16, 185, 129, 0.1), transparent),
+        radial-gradient(circle at 85% 25%, rgba(99, 102, 241, 0.06), transparent 42%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: rgba(16, 185, 129, 0.3); color: #a7f3d0; }
+    a { color: inherit; text-decoration: none; }
+    code { font-family: var(--font-mono); font-size: 0.85em; color: #e4e4e7; background: rgba(39, 39, 42, 0.55); padding: 0.1em 0.35em; border-radius: 0.25rem; }
+
+    .layout {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3.5rem;
+    }
+
+    /* Sticky Left Sidebar */
+    .sidebar {
+      padding-top: 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2.25rem;
+    }
+
+    .sidebar-top { display: flex; flex-direction: column; gap: 1.25rem; }
+
+    .brand {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: fit-content;
+    }
+
+    .dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 999px;
+      background: var(--accent-light);
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.65);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: fit-content;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-light);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    .badge-dot {
+      width: 0.375rem;
+      height: 0.375rem;
+      border-radius: 999px;
+      background: var(--accent-light);
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    .name {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: #fff;
+    }
+
+    .role-title {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #e4e4e7;
+    }
+
+    .bio {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      max-width: 24rem;
+    }
+
+    .bio strong { color: #e4e4e7; font-weight: 500; }
+
+    /* Stats Strip */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+      max-width: 24rem;
+    }
+
+    .stat-card {
+      background: var(--surface-subtle);
+      border: 1px solid rgba(39, 39, 42, 0.85);
+      border-radius: 0.6rem;
+      padding: 0.65rem 0.75rem;
+    }
+
+    .stat-val {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    /* Sidebar Navigation */
+    .nav { display: none; flex-direction: column; gap: 0.65rem; margin-top: 0.5rem; }
+
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      width: fit-content;
+      transition: color 0.2s ease;
+    }
+
+    .nav a::before {
+      content: '';
+      width: 1.5rem;
+      height: 1px;
+      background: #3f3f46;
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+
+    .nav a:hover, .nav a.active { color: #fff; }
+    .nav a:hover::before, .nav a.active::before { width: 2.75rem; background: var(--accent-light); }
+
+    /* Action Buttons */
+    .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #18181b;
+      color: #e4e4e7;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn:hover { border-color: var(--border-hover); color: #fff; }
+    .btn-primary { background: #f4f4f5; color: #09090b; border-color: #f4f4f5; }
+    .btn-primary:hover { background: #fff; color: #09090b; border-color: #fff; }
+    .btn svg { width: 0.95rem; height: 0.95rem; flex-shrink: 0; }
+
+    /* Scrolling Right Content */
+    .content { padding-bottom: 4.5rem; display: flex; flex-direction: column; gap: 4rem; }
+
+    section { scroll-margin-top: 3rem; display: flex; flex-direction: column; gap: 1.25rem; }
+
+    .section-heading {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: -0.015em;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border);
+    }
+
     .card {
-      background: rgba(17, 17, 20, 0.85);
-      border: 1px solid #27272a;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
       backdrop-filter: blur(8px);
       transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
+
     .card:hover {
-      border-color: rgba(16, 185, 129, 0.35);
+      border-color: var(--border-hover);
       transform: translateY(-2px);
-      box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.7);
     }
+
+    /* Experience */
+    .exp-header { display: flex; flex-direction: column; gap: 0.2rem; margin-bottom: 0.75rem; }
+    .exp-title { font-size: 1.05rem; font-weight: 600; color: #fff; }
+    .exp-org { font-size: 0.85rem; color: var(--text-secondary); }
+    .exp-date { font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-muted); }
+    .exp-proj { font-size: 0.87rem; color: #e4e4e7; font-weight: 500; margin-bottom: 0.65rem; }
+
+    .exp-list {
+      list-style: disc;
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    /* Balanced 2-Column Project Grid */
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.1rem;
+    }
+
+    .project-top { display: flex; flex-direction: column; gap: 0.7rem; }
+
+    .project-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .project-title { font-size: 0.98rem; font-weight: 600; color: #fff; line-height: 1.35; }
+
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 0.3rem;
+      flex-shrink: 0;
+      letter-spacing: 0.04em;
+    }
+
+    .pill-live { background: var(--accent-bg); color: var(--accent-light); border: 1px solid var(--accent-border); }
+    .pill-demo { background: var(--sky-bg); color: var(--sky-light); border: 1px solid var(--sky-border); }
+
+    .project-desc { font-size: 0.855rem; color: var(--text-secondary); line-height: 1.55; }
+    .project-desc strong { color: #e4e4e7; font-weight: 500; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.38rem; }
+
     .tag {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.18rem 0.5rem;
+      border-radius: 0.35rem;
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      color: var(--tag-text);
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid rgba(39, 39, 42, 0.85);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+
+    .project-links a {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      color: var(--text-secondary);
+      transition: color 0.15s ease;
+    }
+
+    .project-links a:hover { color: #fff; }
+    .project-links a.link-live { color: var(--accent-light); }
+    .project-links a.link-live:hover { color: #6ee7b7; }
+    .project-links a.link-demo { color: var(--sky-light); }
+    .project-links a.link-demo:hover { color: #bae6fd; }
+
+    /* Certifications & Skills */
+    .sub-label {
+      font-family: var(--font-mono);
       font-size: 0.72rem;
-      padding: 0.2rem 0.55rem;
-      border-radius: 0.375rem;
-      background: #18181b;
-      border: 1px solid #27272a;
-      color: #d4d4d8;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 0.75rem;
+    }
+
+    .cert-list { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; font-size: 0.88rem; }
+    .cert-name { font-weight: 500; color: #fff; display: block; }
+    .cert-meta { font-size: 0.76rem; color: var(--text-secondary); }
+
+    /* Footer */
+    footer {
+      padding-top: 1.75rem;
+      border-top: 1px solid rgba(39, 39, 42, 0.85);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links { display: flex; gap: 1.25rem; }
+    .footer-links a:hover { color: #e4e4e7; }
+
+    /* Desktop Split-Screen Layout */
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .exp-header { flex-direction: row; align-items: flex-start; justify-content: space-between; }
+      footer { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+
+    @media (min-width: 1024px) {
+      .layout {
+        grid-template-columns: 23rem 1fr;
+        gap: 4rem;
+        padding: 0 2.5rem;
+      }
+
+      .sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        padding: 4rem 0;
+      }
+
+      .nav { display: flex; }
+      .content { padding: 4rem 0 5rem; }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+<body>
+  <div class="layout">
 
-  <!-- Top Nav -->
-  <header class="sticky top-0 z-50 backdrop-blur-md bg-[#09090b]/80 border-b border-zinc-800/80">
-    <div class="max-w-4xl mx-auto px-6 h-14 flex items-center justify-between">
-      <a href="#" class="font-mono text-sm font-medium text-zinc-100 tracking-tight flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-        heramb.dev
-      </a>
-      <nav class="flex items-center gap-5 text-sm text-zinc-400">
-        <a href="#experience" class="hover:text-zinc-100 transition">Experience</a>
-        <a href="#projects" class="hover:text-zinc-100 transition">Projects</a>
-        <a href="#certifications" class="hover:text-zinc-100 transition">Certifications</a>
-        <a href="#skills" class="hover:text-zinc-100 transition">Skills</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="max-w-4xl mx-auto px-6 py-16 space-y-20">
-
-    <!-- Hero Section -->
-    <section class="space-y-6">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono">
-        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-        Graduating June 2027 · Open to Full-Time SWE / Backend / AI Roles
-      </div>
-
-      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-white">
-        Heramb Viraj Churi
-      </h1>
-
-      <p class="text-lg text-zinc-400 leading-relaxed max-w-2xl">
-        Final-year B.Tech CSBS student at <span class="text-zinc-200 font-medium">MIT-WPU, Pune (9.06 CGPA)</span> and former <span class="text-zinc-200 font-medium">Data Science Intern at Eaton</span>. I build low-latency backend systems in <span class="text-zinc-200">Go &amp; C++</span>, production <span class="text-zinc-200">Hybrid RAG</span> pipelines, and quantized <span class="text-zinc-200">Edge AI</span> deployments.
-      </p>
-
-      <div class="flex flex-wrap items-center gap-3 pt-2">
-        <a href="https://github.com/Heramb22115" target="_blank" rel="noopener"
-           class="px-4 py-2 rounded-lg bg-zinc-100 text-zinc-950 text-sm font-medium hover:bg-white transition">
-          GitHub
+    <!-- Sticky Left Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <a href="#" class="brand">
+          <span class="dot"></span>
+          heramb.dev
         </a>
-        <a href="https://www.linkedin.com/in/heramb-viraj-churi" target="_blank" rel="noopener"
-           class="px-4 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-200 text-sm font-medium hover:border-emerald-500/50 transition">
-          LinkedIn
-        </a>
-        <a href="#projects"
-           class="px-4 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 text-sm font-medium hover:border-zinc-600 transition">
-          View Projects &darr;
-        </a>
-      </div>
 
-      <!-- Quick Signal Strip -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-6">
-        <div class="rounded-xl border border-zinc-800/80 bg-zinc-900/40 px-4 py-3">
-          <p class="font-mono text-lg font-semibold text-white">9.06</p>
-          <p class="text-xs text-zinc-500">CGPA · B.Tech CSBS</p>
-        </div>
-        <div class="rounded-xl border border-zinc-800/80 bg-zinc-900/40 px-4 py-3">
-          <p class="font-mono text-lg font-semibold text-white">Eaton</p>
-          <p class="text-xs text-zinc-500">Data Science Intern</p>
-        </div>
-        <div class="rounded-xl border border-zinc-800/80 bg-zinc-900/40 px-4 py-3">
-          <p class="font-mono text-lg font-semibold text-white">3×</p>
-          <p class="text-xs text-zinc-500">Oracle Certifications</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="space-y-6">
-      <h2 class="text-xl font-semibold text-white tracking-tight border-b border-zinc-800 pb-3">Experience</h2>
-
-      <div class="card rounded-xl p-6 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-          <div>
-            <h3 class="text-lg font-semibold text-white">Data Science Intern — Team CIP</h3>
-            <p class="text-sm text-zinc-400">Eaton Corporation · Pune, India (On-site)</p>
-          </div>
-          <span class="font-mono text-xs text-zinc-500">Jun 2026 – Nov 2026</span>
+        <div class="badge">
+          <span class="badge-dot"></span>
+          Graduating June 2027 · Open to Full-Time SWE / Backend / AI Roles
         </div>
 
-        <p class="text-sm text-zinc-300 font-medium">
-          Project: ML Approach for ACB Partial Coil Short Detection (NDA-Compliant)
+        <div>
+          <h1 class="name">Heramb Viraj Churi</h1>
+          <p class="role-title">Software, Systems &amp; Applied AI Engineer</p>
+        </div>
+
+        <p class="bio">
+          Final-year B.Tech CSBS student at <strong>MIT-WPU, Pune (9.06 CGPA)</strong> and former <strong>Data Science Intern at Eaton</strong>. I build low-latency backend systems in <strong>Go &amp; C++</strong>, production <strong>Hybrid RAG</strong> pipelines, and quantized <strong>Edge AI</strong> deployments.
         </p>
 
-        <ul class="space-y-2 text-sm text-zinc-400 list-disc list-inside leading-relaxed">
-          <li>Architected a 9-stage reproducible ML pipeline bridging MATLAB and Python using Maximin LHS DOE matrices and Parquet storage.</li>
-          <li>Engineered time-frequency features (RMS, crest factor, kurtosis, FFT, Welch PSD) with a 4-stage feature selection funnel.</li>
-          <li>Implemented leakage-free Yeo-Johnson + RobustScaler preprocessing under 5-fold GroupKFold validation.</li>
-          <li>Built a 6-module Streamlit/Plotly observability suite and profiled quantized models for edge inference via ONNX Runtime.</li>
-        </ul>
-
-        <div class="flex flex-wrap gap-2 pt-1">
-          <span class="tag">Python</span>
-          <span class="tag">MATLAB</span>
-          <span class="tag">Scikit-learn</span>
-          <span class="tag">ONNX Runtime</span>
-          <span class="tag">SciPy</span>
-          <span class="tag">Streamlit</span>
-          <span class="tag">Parquet</span>
+        <div class="stats">
+          <div class="stat-card">
+            <p class="stat-val">9.06</p>
+            <p class="stat-label">CGPA · B.Tech CSBS</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-val">Eaton</p>
+            <p class="stat-label">Data Science Intern</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-val">3×</p>
+            <p class="stat-label">Oracle Certifications</p>
+          </div>
         </div>
+
+        <nav class="nav" aria-label="Section navigation">
+          <a href="#experience" class="active">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#certifications">Certifications</a>
+          <a href="#skills">Skills</a>
+        </nav>
       </div>
-    </section>
 
-    <!-- Flagship Projects Section -->
-    <section id="projects" class="space-y-6">
-      <h2 class="text-xl font-semibold text-white tracking-tight border-b border-zinc-800 pb-3">Flagship Projects</h2>
+      <div class="actions">
+        <a href="https://github.com/Heramb22115" target="_blank" rel="noopener" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/heramb-viraj-churi" target="_blank" rel="noopener" class="btn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+          LinkedIn
+        </a>
+        <a href="#projects" class="btn">View Projects &darr;</a>
+        <button id="copy-email-btn" type="button" class="btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span id="copy-email-label">Copy Email</span>
+        </button>
+      </div>
+    </aside>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    <!-- Scrolling Right Content -->
+    <main class="content">
 
-      
+      <!-- Experience Section -->
+      <section id="experience">
+        <h2 class="section-heading">Experience</h2>
 
-        <!-- Project 1: Quant Workspace Go -->
-        <article class="card rounded-xl p-6 flex flex-col justify-between space-y-4">
-          <div class="space-y-3">
-            <div class="flex items-start justify-between gap-2">
-              <h3 class="text-base font-semibold text-white">Quant Workspace Go</h3>
-              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">LIVE</span>
+        <div class="card">
+          <div class="exp-header">
+            <div>
+              <h3 class="exp-title">Data Science Intern — Team CIP</h3>
+              <p class="exp-org">Eaton Corporation · Pune, India (On-site)</p>
             </div>
-            <p class="text-sm text-zinc-400 leading-relaxed">
-              Stateless Go backend and quantitative analytics platform with Bring Your Own Key (BYOK) entry, bounded <code class="text-zinc-300">pgxpool</code> connections, token-bucket per-IP rate limiting, 15-min TTL caching, JSONB workspace persistence, and trade/P&amp;L journaling.
-            </p>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="tag">Go</span>
-              <span class="tag">PostgreSQL (Neon)</span>
-              <span class="tag">pgx/v5</span>
-              <span class="tag">Streamlit</span>
-              <span class="tag">Docker</span>
-            </div>
+            <span class="exp-date">Jun 2026 – Nov 2026</span>
           </div>
-          <div class="flex flex-wrap gap-4 pt-3 border-t border-zinc-800/80 text-xs font-mono">
-            <a href="https://heramb-quant-dashboard.streamlit.app/" target="_blank" rel="noopener" class="text-emerald-400 hover:text-emerald-300 underline underline-offset-4">Live App &nearr;</a>
-            <a href="https://quant-dashboard-go.onrender.com" target="_blank" rel="noopener" class="text-zinc-400 hover:text-zinc-200 underline underline-offset-4">API Endpoint &nearr;</a>
-            <a href="https://github.com/Heramb22115" target="_blank" rel="noopener" class="text-zinc-400 hover:text-zinc-200">GitHub &nearr;</a>
-          </div>
-        </article>
 
-        <!-- Project 2: MIT-WPU Digital Twin -->
-        <article class="card rounded-xl p-6 flex flex-col justify-between space-y-4">
-          <div class="space-y-3">
-            <div class="flex items-start justify-between gap-2">
-              <h3 class="text-base font-semibold text-white">MIT-WPU Digital Twin (Hybrid RAG)</h3>
-              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">LIVE</span>
-            </div>
-            <p class="text-sm text-zinc-400 leading-relaxed">
-              Asynchronous hybrid Dense + BM25/RRF Retrieval-Augmented Generation assistant engineered for university portal integration, featuring tiered Redis caching, Async Qdrant Cloud vector search, Gemini APIs, and Edge-TTS voice responses.
-            </p>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="tag">FastAPI</span>
-              <span class="tag">Qdrant Cloud</span>
-              <span class="tag">Redis</span>
-              <span class="tag">BM25 / RRF</span>
-              <span class="tag">Docker</span>
-            </div>
+          <p class="exp-proj">Project: ML Approach for ACB Partial Coil Short Detection (NDA-Compliant)</p>
+
+          <ul class="exp-list">
+            <li>Architected a 9-stage reproducible ML pipeline bridging MATLAB and Python using Maximin LHS DOE matrices and Parquet storage.</li>
+            <li>Engineered time-frequency features (RMS, crest factor, kurtosis, FFT, Welch PSD) with a 4-stage feature selection funnel.</li>
+            <li>Implemented leakage-free Yeo-Johnson + RobustScaler preprocessing under 5-fold GroupKFold validation.</li>
+            <li>Built a 6-module Streamlit/Plotly observability suite and profiled quantized models for edge inference via ONNX Runtime.</li>
+          </ul>
+
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">MATLAB</span>
+            <span class="tag">Scikit-learn</span>
+            <span class="tag">ONNX Runtime</span>
+            <span class="tag">SciPy</span>
+            <span class="tag">Streamlit</span>
+            <span class="tag">Parquet</span>
           </div>
-          <div class="flex flex-wrap gap-4 pt-3 border-t border-zinc-800/80 text-xs font-mono">
-            <a href="https://digital-twin-rag.onrender.com/" target="_blank" rel="noopener" class="text-emerald-400 hover:text-emerald-300 underline underline-offset-4">Live Demo &nearr;</a>
-            <a href="https://github.com/Heramb22115" target="_blank" rel="noopener" class="text-zinc-400 hover:text-zinc-200">GitHub &nearr;</a>
-          </div>
-        </article>
-        <!-- Project 0: Data Analytics Dashboard -->
-        <article class="card rounded-xl p-6 flex flex-col justify-between space-y-4">
-          <div class="space-y-3">
-            <div class="flex items-start justify-between gap-2">
-              <h3 class="text-base font-semibold text-white">Data Analytics Dashboard</h3>
-              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">LIVE</span>
+        </div>
+      </section>
+
+      <!-- Flagship Projects Section -->
+      <section id="projects">
+        <h2 class="section-heading">Flagship Projects</h2>
+
+        <div class="grid-2">
+
+          <!-- Project 1: Quant Workspace Go -->
+          <article class="card project-card">
+            <div class="project-top">
+              <div class="project-head">
+                <h3 class="project-title">Quant Workspace Go</h3>
+                <span class="pill pill-live">LIVE</span>
+              </div>
+              <p class="project-desc">
+                Stateless Go backend and quantitative analytics platform with Bring Your Own Key (BYOK) entry, bounded <code>pgxpool</code> connections, token-bucket per-IP rate limiting, 15-min TTL caching, JSONB workspace persistence, and trade/P&amp;L journaling.
+              </p>
+              <div class="tags">
+                <span class="tag">Go</span>
+                <span class="tag">PostgreSQL (Neon)</span>
+                <span class="tag">pgx/v5</span>
+                <span class="tag">Streamlit</span>
+                <span class="tag">Docker</span>
+              </div>
             </div>
-            <p class="text-sm text-zinc-400 leading-relaxed">
-              Root-cause analytics platform combining deterministic Python statistical checks and anomaly detection with a LangGraph synthesis workflow, Neon PostgreSQL job leases, and Backblaze B2 Parquet storage.
-            </p>
-            <div class="flex flex-wrap gap-1.5">
+            <div class="project-links">
+              <a href="https://heramb-quant-dashboard.streamlit.app/" target="_blank" rel="noopener" class="link-live">Live App &nearr;</a>
+              <a href="https://quant-dashboard-go.onrender.com" target="_blank" rel="noopener">API Endpoint &nearr;</a>
+              <a href="https://github.com/Heramb22115/quant-dashboard-go" target="_blank" rel="noopener">GitHub &nearr;</a>
+            </div>
+          </article>
+
+          <!-- Project 2: MIT-WPU Digital Twin -->
+          <article class="card project-card">
+            <div class="project-top">
+              <div class="project-head">
+                <h3 class="project-title">MIT-WPU Digital Twin (Hybrid RAG)</h3>
+                <span class="pill pill-live">LIVE</span>
+              </div>
+              <p class="project-desc">
+                Asynchronous hybrid Dense + BM25/RRF Retrieval-Augmented Generation assistant engineered for university portal integration, featuring tiered Redis caching, Async Qdrant Cloud vector search, Gemini APIs, and Edge-TTS voice responses.
+              </p>
+              <div class="tags">
+                <span class="tag">FastAPI</span>
+                <span class="tag">Qdrant Cloud</span>
+                <span class="tag">Redis</span>
+                <span class="tag">BM25 / RRF</span>
+                <span class="tag">Docker</span>
+              </div>
+            </div>
+            <div class="project-links">
+              <a href="https://digital-twin-rag.onrender.com/" target="_blank" rel="noopener" class="link-live">Live Demo &nearr;</a>
+              <a href="https://github.com/Heramb22115/digital-twin-rag" target="_blank" rel="noopener">GitHub &nearr;</a>
+            </div>
+          </article>
+
+          <!-- Project 3: Data Analytics Dashboard -->
+          <article class="card project-card">
+            <div class="project-top">
+              <div class="project-head">
+                <h3 class="project-title">Data Analytics Dashboard</h3>
+                <span class="pill pill-live">LIVE</span>
+              </div>
+              <p class="project-desc">
+                Root-cause analytics platform combining deterministic Python statistical checks and anomaly detection with a LangGraph synthesis workflow, Neon PostgreSQL job leases, and Backblaze B2 Parquet storage.
+              </p>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">FastAPI</span>
+                <span class="tag">LangGraph</span>
+                <span class="tag">PostgreSQL (Neon)</span>
+                <span class="tag">Backblaze B2</span>
+                <span class="tag">Streamlit</span>
+              </div>
+            </div>
+            <div class="project-links">
+              <a href="https://data-analytics-dashboard-b5k5.onrender.com" target="_blank" rel="noopener" class="link-live">Live App &nearr;</a>
+              <a href="https://github.com/Heramb22115/Data-Analytics-Dashboard" target="_blank" rel="noopener">GitHub Repo &nearr;</a>
+            </div>
+          </article>
+
+          <!-- Project 4: Edge AI Waste Classifier -->
+          <article class="card project-card">
+            <div class="project-top">
+              <div class="project-head">
+                <h3 class="project-title">Segmetron / Visudh — Edge AI Conveyor</h3>
+                <span class="pill pill-demo">DEMO</span>
+              </div>
+              <p class="project-desc">
+                Two-tier automated waste segregation prototype running quantized TFLite/ONNX CNN models on a Raspberry Pi 3B+ with OpenCV, L298N motor drivers, servos, and a Kotlin/Jetpack Compose mobile companion app.
+              </p>
+              <div class="tags">
+                <span class="tag">TFLite / ONNX</span>
+                <span class="tag">OpenCV</span>
+                <span class="tag">Raspberry Pi</span>
+                <span class="tag">Kotlin</span>
+                <span class="tag">Jetpack Compose</span>
+              </div>
+            </div>
+            <div class="project-links">
+              <a href="https://youtu.be/B6ETw7KuFNE?si=8uNEOk9uKrVeY5fH" target="_blank" rel="noopener" class="link-demo">Watch YouTube Demo &nearr;</a>
+            </div>
+          </article>
+
+          <!-- Project 5: Hybrid Vectorless And Vector RAG -->
+          <article class="card project-card">
+            <div class="project-top">
+              <div class="project-head">
+                <h3 class="project-title">Hybrid Vectorless And Vector RAG</h3>
+                <span class="pill pill-live">LIVE</span>
+              </div>
+              <p class="project-desc">
+                Local-first document retrieval engine that extracts PDF Table of Contents trees into SQLite FTS5 + NumPy cosine BLOB vectors, fused via Reciprocal Rank Fusion (RRF). Benchmarks exact, semantic, and hybrid retrieval side-by-side with BYOK Gemini support and zero external vector database.
+              </p>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">FastAPI</span>
+                <span class="tag">SQLite FTS5</span>
+                <span class="tag">NumPy</span>
+                <span class="tag">FastMCP</span>
+                <span class="tag">Streamlit</span>
+              </div>
+            </div>
+            <div class="project-links">
+              <a href="https://hybrid-rag-mcp.streamlit.app/" target="_blank" rel="noopener" class="link-live">Live Demo &nearr;</a>
+              <a href="https://github.com/Heramb22115/Hybrid-RAG-MCP" target="_blank" rel="noopener">GitHub &nearr;</a>
+            </div>
+          </article>
+
+          <!-- Project 6: Customer Churn Pipeline -->
+          <article class="card project-card">
+            <div class="project-top">
+              <h3 class="project-title">Customer Churn &amp; Behavioral Risk ML</h3>
+              <p class="project-desc">
+                End-to-end tabular ML classification pipeline for behavioral risk modeling and churn prediction using Gradient Boosting, XGBoost, and LightGBM, achieving <strong>0.7240 ROC AUC</strong>.
+              </p>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">XGBoost</span>
+                <span class="tag">LightGBM</span>
+                <span class="tag">Scikit-learn</span>
+                <span class="tag">Pandas</span>
+              </div>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Heramb22115/customer_churn" target="_blank" rel="noopener">GitHub Repo &nearr;</a>
+            </div>
+          </article>
+
+          <!-- Project 7: Local NotebookLM Pro -->
+          <article class="card project-card">
+            <div class="project-top">
+              <h3 class="project-title">Local NotebookLM Pro (local-tutor)</h3>
+              <p class="project-desc">
+                Offline-first AI research assistant built for 8GB–16GB RAM student laptops. Runs quantized Qwen 2.5 Coder (3B) via <code>llama.cpp</code>, SQLite persistence, and hybrid vector/BM25 RAG with zero external API lock-in.
+              </p>
+              <div class="tags">
+                <span class="tag">C++</span>
+                <span class="tag">llama.cpp</span>
+                <span class="tag">Python</span>
+                <span class="tag">SQLite</span>
+                <span class="tag">Streamlit</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 8: Youtube-Score -->
+          <article class="card project-card">
+            <div class="project-top">
+              <h3 class="project-title">Youtube-Score (Retention Analyzer)</h3>
+              <p class="project-desc">
+                Local YouTube video transcript analyzer that scores pacing, audience retention heuristics, and clickbait alignment completely offline.
+              </p>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">NLP</span>
+                <span class="tag">Local Inference</span>
+              </div>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Heramb22115/Youtube-Score" target="_blank" rel="noopener">GitHub Repo &nearr;</a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Certifications -->
+      <section id="certifications">
+        <h2 class="section-heading">Certifications</h2>
+        <div class="card">
+          <h3 class="sub-label">Oracle Certifications</h3>
+          <ul class="cert-list">
+            <li>
+              <span class="cert-name">OCI 2025 Certified Developer Professional</span>
+              <span class="cert-meta">Oracle · Earned October 2025</span>
+            </li>
+            <li>
+              <span class="cert-name">OCI 2025 Certified Architect Associate</span>
+              <span class="cert-meta">Oracle · Earned October 2025</span>
+            </li>
+            <li>
+              <span class="cert-name">Oracle AI Database Certified Foundations Associate</span>
+              <span class="cert-meta">Oracle · Earned October 2026</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Technical Skills -->
+      <section id="skills">
+        <h2 class="section-heading">Technical Stack</h2>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="sub-label">Languages</h3>
+            <div class="tags">
+              <span class="tag">Go (Golang)</span>
               <span class="tag">Python</span>
+              <span class="tag">C++17/20</span>
+              <span class="tag">Rust</span>
+              <span class="tag">SQL</span>
+              <span class="tag">Kotlin</span>
+              <span class="tag">MATLAB</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="sub-label">Backend &amp; Cloud</h3>
+            <div class="tags">
               <span class="tag">FastAPI</span>
-              <span class="tag">LangGraph</span>
               <span class="tag">PostgreSQL (Neon)</span>
               <span class="tag">Backblaze B2</span>
-              <span class="tag">Streamlit</span>
+              <span class="tag">Qdrant Cloud</span>
+              <span class="tag">Redis</span>
+              <span class="tag">Docker</span>
+              <span class="tag">Kubernetes</span>
+              <span class="tag">OCI</span>
+              <span class="tag">Linux</span>
             </div>
           </div>
-          <div class="flex flex-wrap gap-4 pt-3 border-t border-zinc-800/80 text-xs font-mono">
-            <a href="https://data-analytics-dashboard-b5k5.onrender.com" target="_blank" rel="noopener" class="text-emerald-400 hover:text-emerald-300 underline underline-offset-4">Live App &nearr;</a>
-            <a href="https://github.com/Heramb22115/Data-Analytics-Dashboard" target="_blank" rel="noopener" class="text-zinc-400 hover:text-zinc-200 underline underline-offset-4">GitHub Repo &nearr;</a>
-          </div>
-        </article>
-        <!-- Project 4: Edge AI Waste Classifier -->
-        <article class="card rounded-xl p-6 flex flex-col justify-between space-y-4">
-          <div class="space-y-3">
-            <div class="flex items-start justify-between gap-2">
-              <h3 class="text-base font-semibold text-white">Segmetron / Visudh — Edge AI Conveyor</h3>
-              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20">DEMO</span>
-            </div>
-            <p class="text-sm text-zinc-400 leading-relaxed">
-              Two-tier automated waste segregation prototype running quantized TFLite/ONNX CNN models on a Raspberry Pi 3B+ with OpenCV, L298N motor drivers, servos, and a Kotlin/Jetpack Compose mobile companion app.
-            </p>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="tag">TFLite / ONNX</span>
-              <span class="tag">OpenCV</span>
-              <span class="tag">Raspberry Pi</span>
-              <span class="tag">Kotlin</span>
-              <span class="tag">Jetpack Compose</span>
-            </div>
-          </div>
-          <div class="flex flex-wrap gap-4 pt-3 border-t border-zinc-800/80 text-xs font-mono">
-            <a href="https://youtu.be/B6ETw7KuFNE?si=8uNEOk9uKrVeY5fH" target="_blank" rel="noopener" class="text-sky-400 hover:text-sky-300 underline underline-offset-4">Watch YouTube Demo &nearr;</a>
-            <a href="https://github.com/Heramb22115" target="_blank" rel="noopener" class="text-zinc-400 hover:text-zinc-200">GitHub &nearr;</a>
-          </div>
-        </article>
-        <!-- Project 3: mcp-toc-rag -->
-        <article class="card rounded-xl p-6 flex flex-col justify-between space-y-4">
-          <div class="space-y-3">
-            <div class="flex items-start justify-between gap-2">
-              <h3 class="text-base font-semibold text-white">Hybrid Vectorless And Vector RAG</h3>
-              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">LIVE</span>
-            </div>
-            <p class="text-sm text-zinc-400 leading-relaxed">
-              Local-first document retrieval engine that extracts PDF Table of Contents trees into SQLite FTS5 + NumPy cosine BLOB vectors, fused via Reciprocal Rank Fusion (RRF). Benchmarks exact, semantic, and hybrid retrieval side-by-side with BYOK Gemini support and zero external vector database.
-            </p>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="tag">Python</span>
-              <span class="tag">FastAPI</span>
-              <span class="tag">SQLite FTS5</span>
-              <span class="tag">NumPy</span>
-              <span class="tag">FastMCP</span>
-              <span class="tag">Streamlit</span>
-            </div>
-          </div>
-          <div class="flex flex-wrap gap-4 pt-3 border-t border-zinc-800/80 text-xs font-mono">
-            <a href="https://hybrid-rag-mcp.streamlit.app/" target="_blank" rel="noopener" class="text-emerald-400 hover:text-emerald-300 underline underline-offset-4">Live Demo &nearr;</a>
-            <a href="https://github.com/Heramb22115/mcp-toc-rag" target="_blank" rel="noopener" class="text-zinc-400 hover:text-zinc-200">GitHub &nearr;</a>
-          </div>
-        </article>
 
-        
-
-        <!-- Project 5: Customer Churn Pipeline -->
-        <article class="card rounded-xl p-6 flex flex-col justify-between space-y-4">
-          <div class="space-y-3">
-            <h3 class="text-base font-semibold text-white">Customer Churn &amp; Behavioral Risk ML</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed">
-              End-to-end tabular ML classification pipeline for behavioral risk modeling and churn prediction using Gradient Boosting, XGBoost, and LightGBM, achieving <span class="text-zinc-200 font-medium">0.7240 ROC AUC</span>.
-            </p>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="tag">Python</span>
+          <div class="card">
+            <h3 class="sub-label">AI, ML &amp; Edge</h3>
+            <div class="tags">
+              <span class="tag">LangGraph</span>
+              <span class="tag">PyTorch</span>
+              <span class="tag">TensorFlow / TFLite</span>
+              <span class="tag">ONNX Runtime</span>
+              <span class="tag">llama.cpp</span>
+              <span class="tag">LangChain</span>
+              <span class="tag">Scikit-learn</span>
               <span class="tag">XGBoost</span>
               <span class="tag">LightGBM</span>
-              <span class="tag">Scikit-learn</span>
-              <span class="tag">Pandas</span>
             </div>
           </div>
-          <div class="flex flex-wrap gap-4 pt-3 border-t border-zinc-800/80 text-xs font-mono">
-            <a href="https://github.com/Heramb22115/customer_churn" target="_blank" rel="noopener" class="text-zinc-200 hover:text-white underline underline-offset-4">GitHub Repo &nearr;</a>
-          </div>
-        </article>
 
-        <!-- Project 6: Local NotebookLM Pro -->
-        <article class="card rounded-xl p-6 flex flex-col justify-between space-y-4 md:col-span-2">
-          <div class="space-y-3">
-            <h3 class="text-base font-semibold text-white">Local NotebookLM Pro (local-tutor)</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed">
-              Offline-first AI research assistant built for 8GB–16GB RAM student laptops. Runs quantized Qwen 2.5 Coder (3B) via <code class="text-zinc-300">llama.cpp</code>, SQLite persistence, and hybrid vector/BM25 RAG with zero external API lock-in.
-            </p>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="tag">C++</span>
-              <span class="tag">llama.cpp</span>
-              <span class="tag">Python</span>
-              <span class="tag">SQLite</span>
-              <span class="tag">Streamlit</span>
+          <div class="card">
+            <h3 class="sub-label">Profiles &amp; Achievements</h3>
+            <div class="tags">
+              <span class="tag">NeetCode 150</span>
+              <span class="tag">Hack MIT 2025 Runner-Up</span>
+              <span class="tag">SIH 2025 Shortlisted</span>
+              <span class="tag">LeetCode: Heramb_Viraj_Churi</span>
+              <span class="tag">CodeChef: heramb22</span>
             </div>
           </div>
-          <div class="flex flex-wrap gap-4 pt-3 border-t border-zinc-800/80 text-xs font-mono">
-            <a href="https://github.com/Heramb22115" target="_blank" rel="noopener" class="text-zinc-200 hover:text-white underline underline-offset-4">GitHub &nearr;</a>
-          </div>
-        </article>
-
-        <!-- Project 7: Youtube-Score -->
-        <article class="card rounded-xl p-6 flex flex-col justify-between space-y-4 md:col-span-2">
-          <div class="space-y-3">
-            <h3 class="text-base font-semibold text-white">Youtube-Score (Retention Analyzer)</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed">
-              Local YouTube video transcript analyzer that scores pacing, audience retention heuristics, and clickbait alignment completely offline.
-            </p>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="tag">Python</span>
-              <span class="tag">NLP</span>
-              <span class="tag">Local Inference</span>
-            </div>
-          </div>
-          <div class="flex flex-wrap gap-4 pt-3 border-t border-zinc-800/80 text-xs font-mono">
-            <a href="https://github.com/Heramb22115/Youtube-Score" target="_blank" rel="noopener" class="text-zinc-200 hover:text-white underline underline-offset-4">GitHub Repo &nearr;</a>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- Certifications -->
-    <section id="certifications" class="space-y-6">
-      <h2 class="text-xl font-semibold text-white tracking-tight border-b border-zinc-800 pb-3">Certifications</h2>
-      <div class="card rounded-xl p-6 space-y-3">
-        <h3 class="text-sm font-mono uppercase tracking-wider text-zinc-400">Oracle Certifications</h3>
-        <ul class="space-y-3 text-sm text-zinc-300">
-          <li>
-            <span class="font-medium text-white">OCI 2025 Certified Developer Professional</span><br />
-            <span class="text-zinc-400 text-xs">Oracle · Earned October 2025</span>
-          </li>
-          <li>
-            <span class="font-medium text-white">OCI 2025 Certified Architect Associate</span><br />
-            <span class="text-zinc-400 text-xs">Oracle · Earned October 2025</span>
-          </li>
-          <li>
-            <span class="font-medium text-white">Oracle AI Database Certified Foundations Associate</span><br />
-            <span class="text-zinc-400 text-xs">Oracle · Earned October 2026</span>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Technical Skills -->
-    <section id="skills" class="space-y-6">
-      <h2 class="text-xl font-semibold text-white tracking-tight border-b border-zinc-800 pb-3">Technical Stack</h2>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-        <div class="card rounded-xl p-5 space-y-2.5">
-          <h3 class="font-mono text-xs text-zinc-400 uppercase tracking-wider">Languages</h3>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="tag">Go (Golang)</span>
-            <span class="tag">Python</span>
-            <span class="tag">C++17/20</span>
-            <span class="tag">Rust</span>
-            <span class="tag">SQL</span>
-            <span class="tag">Kotlin</span>
-            <span class="tag">MATLAB</span>
-          </div>
         </div>
+      </section>
 
-        <div class="card rounded-xl p-5 space-y-2.5">
-          <h3 class="font-mono text-xs text-zinc-400 uppercase tracking-wider">Backend &amp; Cloud</h3>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="tag">FastAPI</span>
-            <span class="tag">PostgreSQL (Neon)</span>
-            <span class="tag">Backblaze B2</span>
-            <span class="tag">Qdrant Cloud</span>
-            <span class="tag">Redis</span>
-            <span class="tag">Docker</span>
-            <span class="tag">Kubernetes</span>
-            <span class="tag">OCI</span>
-            <span class="tag">Linux</span>
-          </div>
+      <!-- Footer -->
+      <footer>
+        <p>Heramb Viraj Churi · B.Tech CSBS, MIT-WPU (2023–2027)</p>
+        <div class="footer-links">
+          <a href="https://github.com/Heramb22115" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/heramb-viraj-churi" target="_blank" rel="noopener">LinkedIn</a>
         </div>
+      </footer>
 
-        <div class="card rounded-xl p-5 space-y-2.5">
-          <h3 class="font-mono text-xs text-zinc-400 uppercase tracking-wider">AI, ML &amp; Edge</h3>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="tag">LangGraph</span>
-            <span class="tag">PyTorch</span>
-            <span class="tag">TensorFlow / TFLite</span>
-            <span class="tag">ONNX Runtime</span>
-            <span class="tag">llama.cpp</span>
-            <span class="tag">LangChain</span>
-            <span class="tag">Scikit-learn</span>
-            <span class="tag">XGBoost</span>
-            <span class="tag">LightGBM</span>
-          </div>
-        </div>
+    </main>
+  </div>
 
-        <div class="card rounded-xl p-5 space-y-2.5">
-          <h3 class="font-mono text-xs text-zinc-400 uppercase tracking-wider">Profiles &amp; Achievements</h3>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="tag">NeetCode 150</span>
-            <span class="tag">Hack MIT 2025 Runner-Up</span>
-            <span class="tag">SIH 2025 Shortlisted</span>
-            <span class="tag">LeetCode: Heramb_Viraj_Churi</span>
-            <span class="tag">CodeChef: heramb22</span>
-          </div>
-        </div>
-      </div>
-    </section>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var btn = document.getElementById('copy-email-btn');
+      var label = document.getElementById('copy-email-label');
+      var email = '[PUT_EMAIL_HERE]';
+      var timer;
 
-    <!-- Footer -->
-    <footer class="pt-8 border-t border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 font-mono">
-      <p>Heramb Viraj Churi · B.Tech CSBS, MIT-WPU (2023–2027)</p>
-      <div class="flex gap-5">
-        <a href="https://github.com/Heramb22115" target="_blank" rel="noopener" class="hover:text-zinc-200 transition">GitHub</a>
-        <a href="https://www.linkedin.com/in/heramb-viraj-churi" target="_blank" rel="noopener" class="hover:text-zinc-200 transition">LinkedIn</a>
-      </div>
-    </footer>
+      if (btn && label) {
+        btn.addEventListener('click', function () {
+          function done() {
+            label.textContent = 'Copied email!';
+            clearTimeout(timer);
+            timer = setTimeout(function () {
+              label.textContent = 'Copy Email';
+            }, 2000);
+          }
 
-  </main>
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(done).catch(fallback);
+          } else {
+            fallback();
+          }
+
+          function fallback() {
+            var el = document.createElement('textarea');
+            el.value = email;
+            document.body.appendChild(el);
+            el.select();
+            try {
+              document.execCommand('copy');
+              done();
+            } catch (e) {}
+            document.body.removeChild(el);
+          }
+        });
+      }
+
+      var navLinks = document.querySelectorAll('.nav a');
+      var sections = document.querySelectorAll('main section');
+      if ('IntersectionObserver' in window && navLinks.length && sections.length) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = entry.target.getAttribute('id');
+              navLinks.forEach(function (link) {
+                link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+              });
+            }
+          });
+        }, { rootMargin: '-25% 0px -60% 0px' });
+
+        sections.forEach(function (section) { observer.observe(section); });
+      }
+    });
+  </script>
 </body>
 </html>
